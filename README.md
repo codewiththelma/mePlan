@@ -1,34 +1,29 @@
-# **mePlan+**
+# mePlan
 
-mePlan+ is a soft, modern, **mobile-first** productivity app that helps you track your **habits**, **monthly plans**, **checklists**, **savings**, and **daily schedule** — all in one interface.
+Your days, timetable, goals and trips in one place. Made for phones, works offline, light or black.
 
-Designed to be simple, aesthetic, and easy to use on **phones** and **iPads**.
+**Open it:** https://codewiththelma.github.io/mePlan/
 
----
+## Put it on your phone
+- **iPhone (Safari):** Share, then Add to Home Screen.
+- **Android (Chrome):** the three dots, then Install app.
 
-## 🔗 **Live App**
+## What's in it
+- **Today:** what's next, the rest of your day, what's coming up and your next trip.
+- **Planner:** the month with every event on it. Events can have times, repeat, or last a few days.
+- **Timetable:** classes or shifts that happen every week, between the dates you set, with time off.
+- **Goals:** your yearly checklist in groups. Goals can count up, and pinned ones show on Today.
+- **Trips:** countdown, places and notes.
 
-### 👉 https://codewiththelma.github.io/mePlan/
+## The files
+| File | What it does |
+|---|---|
+| `app.js` | Opens screens and passes taps to them |
+| `today.js` `planner.js` `timetable.js` `goals.js` `trips.js` `profile.js` | One screen each |
+| `data.js` | Reads and saves to Firebase, and the event colours |
+| `dates.js` `ui.js` | Dates and repeats, pop-up forms and buttons |
+| `firebase.js` | Firebase setup. These keys are public on purpose |
+| `firestore.rules` | Keeps everyone's plans private. Paste into Firebase, Firestore, Rules |
+| `sw.js` | Makes it open offline. Add new files to its list |
 
-## 📱 **Install as a Standalone App (Add to Home Screen)**  
-mePlan+ is a PWA — meaning you can install it like a real app.
-
----
-
-### **📱 iPhone / iPad (Safari)**  
-1. Open: https://codewiththelma.github.io/mePlan/  
-2. Tap the **Share** button  
-3. Select **Add to Home Screen**  
-4. Tap **Add**
-
-➡️ The app will appear on your home screen and open without a browser.
-
----
-
-### **🤖 Android (Chrome)**  
-1. Open the link above  
-2. Tap the **three dots**  
-3. Choose **Install App** or **Add to Home Screen**  
-4. Confirm
-
-➡️ The app installs like a native Android app.
+No build step. To run it, open the folder with Live Server.

@@ -1,45 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login — MePlan+</title>
-  <script>
-      const theme =
-        localStorage.getItem('meplan-theme') ||
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-      document.documentElement.setAttribute('data-theme', theme);
-    </script>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>mePlan: Log in</title>
+  <meta name="theme-color" content="#fdf8f5">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
-
-<body class="auth-body">
-
-  <div class="auth-container">
-    <img src="logo2.png" class="auth-logo" />
-
-    <h1 class="auth-title">Welcome Back</h1>
-    <p class="auth-sub">Log in to access your planner</p>
-
-    <form id="loginForm" class="auth-form">
-      <input id="loginEmail" type="text" placeholder="Email or Username" required />
-      <input id="loginPassword" type="password" placeholder="Password" required />
-
-      <button class="auth-btn" type="submit">
-        Continue
-      </button>
+<body class="auth">
+  <main>
+    <img src="images/logo.png" alt="">
+    <h1>Log in</h1>
+    <p class="soft">Good to see you again.</p>
+    <form id="login" novalidate>
+      <label class="field">Email or username<input name="who" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="err" role="alert"></p>
+      <button class="primary">Log in</button>
+      <button type="button" class="link" id="forgot">Forgot your password?</button>
     </form>
-
-    <p class="auth-switch">
-      Don't have an account?
-      <a href="signup.html">Create one</a>
-    </p>
-
-    <p id="authError" class="auth-error hidden"></p>
-  </div>
-
-  <script type="module" src="auth-login.js"></script>
+    <p class="soft">New here? <a href="signup.html">Make an account</a></p>
+  </main>
+  <div id="toast" role="status"></div>
+  <script type="module" src="login.js"></script>
 </body>
 </html>

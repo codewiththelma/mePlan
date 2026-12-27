@@ -1,53 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign Up — MePlan+</title>
-  <script>
-      const theme =
-        localStorage.getItem('meplan-theme') ||
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-      document.documentElement.setAttribute('data-theme', theme);
-    </script>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>mePlan: Make an account</title>
+  <meta name="theme-color" content="#fdf8f5">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
 </head>
-
-<body class="auth-body">
-
-  <div class="auth-container">
-    <img src="logo2.png" class="auth-logo" />
-
-    <h1 class="auth-title">Create Account</h1>
-    <p class="auth-sub">Start your MePlan+ journey</p>
-
-    <form id="signupForm" class="auth-form">
-  <input id="signupUsername" type="text" placeholder="Username" required />
-  <input id="signupEmail" type="email" placeholder="Email" required />
-  <input id="signupPassword" type="password" placeholder="Password" required />
-  <input id="signupPassword2" type="password" placeholder="Confirm Password" required />
-
-  <button class="auth-btn" type="submit">
-    Create Account
-  </button>
-</form>
-
-
-    <p class="auth-switch">
-      Already have an account?
-      <a href="login.html">Log in</a>
-    </p>
-
-    <p id="authError" class="auth-error hidden"></p>
-  </div>
-<div id="errorPopup" class="success-overlay hidden">
-    <div class="success-card">
-      <div class="success-icon" style="color:#ef4444;"><i class="fa-solid fa-xmark-circle"></i></div>
-      <div id="errorMessage" class="success-text"></div>
-    </div>
-  </div>
-  <script type="module" src="auth-signup.js"></script>
+<body class="auth">
+  <main>
+    <img src="images/logo.png" alt="">
+    <h1>Make an account</h1>
+    <p class="soft">Plan your days, goals and trips in one place.</p>
+    <form id="signup" novalidate>
+      <label class="field">Username<input name="username" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" required></label>
+      <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+      <label class="field">Password<input name="password" type="password" autocomplete="new-password" required></label>
+      <label class="field">Password again<input name="again" type="password" autocomplete="new-password" required></label>
+      <p class="err" role="alert"></p>
+      <button class="primary">Make account</button>
+    </form>
+    <p class="soft">Already have one? <a href="login.html">Log in</a></p>
+  </main>
+  <div id="toast" role="status"></div>
+  <script type="module" src="signup.js"></script>
 </body>
 </html>

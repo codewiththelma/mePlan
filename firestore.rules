@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isMe(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    // Everything under your user: only you
+    match /users/{uid}/{document=**} {
+      allow read, write: if isMe(uid);
+    }
+
+    // Username -> email, so people can log in with a username.
+    // Anyone can look up one exact username, but nobody can list them.
+    match /usernames/{name} {
+      allow get: if true;
+      allow create: if isMe(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid', 'email'])
+        && request.resource.data.email == request.auth.token.email;
+      allow update: if isMe(resource.data.uid)
+        && isMe(request.resource.data.uid)
+        && request.resource.data.keys().hasOnly(['uid', 'email'])
+        && request.resource.data.email == request.auth.token.email;
+      allow delete: if isMe(resource.data.uid);
+    }
+  }
+}

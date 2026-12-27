@@ -1,22 +1,15 @@
 {
   "name": "mePlan",
   "short_name": "mePlan",
-  "description": "My personal planner, habits and productivity tracker.",
+  "description": "Your days, timetable, goals and trips in one place.",
   "start_url": "index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#a855f7",
+  "background_color": "#fdf8f5",
+  "theme_color": "#cf3721",
   "icons": [
-    {
-      "src": "logo2.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "logo2.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

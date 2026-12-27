@@ -1,238 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mePlan+ – Home</title>
-
-  <!-- Google Font: Nunito -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>mePlan</title>
+  <meta name="theme-color" content="#fdf8f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="logo2.png">
-  <link rel="apple-touch-icon" href="logo2.png">
-
-
-  <!-- Font Awesome (Free) -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-  />
-
-  <script>
-      const theme =
-        localStorage.getItem('meplan-theme') ||
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-
-      document.documentElement.setAttribute('data-theme', theme);
-    </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+  <script src="theme.js"></script>
+  <link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="app-root">
-    <!-- HEADER -->
-    <header class="top-bar">
-      <div class="brand">
-        <img id="brandLogo" class="brand-logo" src="logo2.png" alt="logo">
-        <span class="brand-name">mePlan<span class="brand-plus"></span></span>
-      </div>
-      <div class="top-bar-side">
-      <button id="themeToggle" class="icon-button" aria-label="Toggle theme">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-      <button id="profileBtn" class="icon-button" onclick="window.location='profile.html'">
-      <i class="fa-solid fa-user"></i>
-    </button>
-    </div>
+<body class="app">
+  <main id="screen" class="screen"></main>
 
-    </header>
+  <nav class="tabs" aria-label="Main">
+    <a href="#today"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg>Today</a>
+    <a href="#planner"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10.5h16M8 3v4M16 3v4"/></svg>Planner</a>
+    <button id="plus" data-act="newEvent" aria-label="Add event"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <a href="#goals"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 21V4M6 4h12l-3 4 3 4H6"/></svg>Goals</a>
+    <a href="#trips"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 13l18-9-6 17-3.5-6.5zM11.5 14.5L21 4"/></svg>Trips</a>
+  </nav>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-      <!-- TODAY CARD -->
-      <section class="card today">
-        <p class="today-label" id="todayLabel">Today • Wednesday, 6 September</p>
-        <div id="todayEvents" class="today-events">
-          <!-- Filled by JS -->
-        </div>
-      </section>
-
-      <!-- VERSE / QUOTE CARD -->
-      <section class="card verse">
-        <div class="card-title-row">
-          <h2 class="card-title">Verse of the Day</h2>
-          <i class="fa-solid fa-book-open verse-icon"></i>
-        </div>
-        <p id="quoteText" class="verse-text">Loading verse…</p>
-        <p id="quoteRef" class="verse-ref"></p>
-      </section>
-
-      <!-- HABITS FOR TODAY CARD -->
-    <section class="card today-habits">
-      <div class="card-title-row">
-        <h2 class="card-title">Habits for Today</h2>
-        <i class="fa-solid fa-fire habits-icon"></i>
-      </div>
-
-      <div id="todayHabits" class="today-habits-list">
-        <!-- Filled by JS -->
-      </div>
-    </section>
-
-
-      <!-- MINI MODULE CARDS -->
-      <section class="mini-grid">
-        <button class="mini-card" data-target="monthly">
-          <div class="mini-card-header">
-            <i class="fa-solid fa-calendar"></i>
-          </div>
-          <div class="mini-card-body">
-            <h3>Monthly Planner</h3>
-            <p>Your month at a glance. Plans, reminders, Events.</p>
-          </div>
-        </button>
-
-        <button class="mini-card" data-target="monthly-todo">
-          <div class="mini-card-header">
-            <i class="fa-solid fa-list-check"></i>
-          </div>
-          <div class="mini-card-body">
-            <h3>Monthly To-Do</h3>
-            <p>Simple list of stuff you need to get done this month</p>
-          </div>
-        </button>
-
-        <button class="mini-card" data-target="yearly-checklist">
-          <div class="mini-card-header">
-            <i class="fa-solid fa-bullseye"></i>
-          </div>
-          <div class="mini-card-body">
-            <h3>Yearly Checklist</h3>
-            <p>Categorize your goals for the year</p>
-          </div>
-        </button>
-
-        <button class="mini-card" data-target="savings">
-          <div class="mini-card-header">
-            <i class="fa-solid fa-piggy-bank"></i>
-          </div>
-          <div class="mini-card-body">
-            <h3>Savings Tracker</h3>
-            <p>Track your savings</p>
-          </div>
-        </button>
-
-        <button class="mini-card" data-target="habits">
-          <div class="mini-card-header">
-            <i class="fa-solid fa-lightbulb"></i>
-          </div>
-          <div class="mini-card-body">
-            <h3>Habits</h3>
-            <p>Track the habits you’re trying to stay consistent with.</p>
-          </div>
-        </button>
-
-        <button class="mini-card" data-target="schedule-list">
-          <div class="mini-card-header">
-            <i class="fa-solid fa-clock"></i>
-          </div>
-          <div class="mini-card-body">
-            <h3>Schedule</h3>
-            <p>Your week at a glance, timetables, plans etc</p>
-          </div>
-        </button>
-
-        <button class="mini-card" data-target="travel">
-          <div class="mini-card-header">
-            <i class="fa-solid fa-plane"style="color:rgb(25, 236, 240);"></i>
-          </div>
-          <div class="mini-card-body">
-            <h3>Travel Planner</h3>
-            <p>All your travel plans in one place</p>
-          </div>
-        </button>
-
-        <button class="mini-card" data-target="contents">
-          <div class="mini-card-header">
-            <i class="fa-solid fa-folder-open"style="color:rgb(28, 225, 133);"></i>
-          </div>
-          <div class="mini-card-body">
-            <h3>Content Planner</h3>
-            <p>Plan your monthly social content</p>
-          </div>
-        </button>
-      </section>
-    </main>
-
-    <!-- BOTTOM NAV (MyTrackr-style) -->
-    <nav class="bottom-nav">
-      <button class="nav-item nav-active" data-nav="home">
-        <i class="fa-solid fa-house"></i>
-        <span>Home</span>
-      </button>
-      <button class="nav-item" data-nav="calendar">
-        <i class="fa-solid fa-calendar-days"></i>
-        <span>Calendar</span>
-      </button>
-      <button class="nav-item" id="optionsBtn">
-      <i class="fa-solid fa-circle-chevron-up"></i>
-      <span>More</span>
-      </button>
-    </nav>
-
-  </div>
-  <div id="optionsSheet" class="options-sheet hidden">
-  <div class="options-handle"></div>
-  <div class="options-close" id="optionsCloseBtn">
-  <i class="fa-solid fa-xmark"></i>
-  </div>
-
-
-  <div class="options-grid">
-  <button onclick="location.href='monthly.html'">
-    <i class="fa-solid fa-calendar" style="color:rgb(25, 250, 40);"></i>
-    Monthly Planner
-  </button>
-
-  <button onclick="location.href='monthly-todo.html'">
-    <i class="fa-solid fa-list-check" style="color:rgb(247, 43, 189);"></i>
-    Monthly To-Do
-  </button>
-
-  <button onclick="location.href='yearly-checklist.html'">
-    <i class="fa-solid fa-bullseye" style="color:rgb(243, 150, 19);"></i>
-    Checklist
-  </button>
-
-  <button onclick="location.href='savings.html'">
-    <i class="fa-solid fa-piggy-bank" style="color:rgb(239, 21, 21);"></i>
-    Savings
-  </button>
-
-  <button onclick="location.href='habits.html'">
-    <i class="fa-solid fa-lightbulb" style="color:rgb(42, 8, 234);"></i>
-    Habits
-  </button>
-
-  <button onclick="location.href='schedule-list.html'">
-    <i class="fa-solid fa-clock" style="color:rgb(251, 247, 45);"></i>
-    Schedule
-  </button>
-  <button onclick="location.href='travel.html'">
-    <i class="fa-solid fa-plane" style="color:rgb(25, 236, 240);"></i>
-    Travel Planner
-  </button>
-  <button onclick="location.href='contents.html'">
-    <i class="fa-solid fa-folder-open" style="color:rgb(28, 225, 133);"></i>
-    Content Planner
-  </button>
-</div>
-
-</div>
-
-<div id="optionsBackdrop" class="options-backdrop hidden"></div>
-  <script type="module" src="main.js"></script>
+  <div id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
 </body>
 </html>

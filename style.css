@@ -138,6 +138,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round
 [data-theme="dark"] .count-bar { background: #2b2b2b; }
 .tick.more-one i { border-color: var(--accent); color: var(--accent); }
 .goal.done .grow { color: var(--soft); }
+.s-goal .line p.done { margin: 0; } .s-goal .count-bar { height: 14px; border-radius: 6px; } .s-goal .count-bar i { height: 14px; } .square:disabled { opacity: .4; }
 
 /* Trips */
 .trip-big { display: block; border-radius: 28px; overflow: hidden; background: var(--trip); color: var(--trip-ink); }

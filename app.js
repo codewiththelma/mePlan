@@ -8,7 +8,7 @@ import { auth } from "./firebase.js";
 import { watch } from "./data.js";
 import { editEvent, fitDays, moveMonth, openDay, renderPlanner } from "./planner.js";
 import { editSchedule, editSlot, openSchedules, renderTimetable, setDay, today as timetableToday } from "./timetable.js";
-import { bringGoals, editGoal, moveYear, renderGoals, tickGoal } from "./goals.js";
+import { addSteps, bringGoals, countGoal, editGoal, editStep, moveYear, renderGoal, renderGoals, tickGoal, tickStep } from "./goals.js";
 import { editNotes, editTo, editTrip, fallback, renderTrip, renderTrips, tickTo } from "./trips.js";
 import { changePassword, deleteAccount, loadProfile, logout, name, renderProfile, setTheme } from "./profile.js";
 import { renderToday } from "./today.js";
@@ -22,6 +22,7 @@ const SCREENS = {
   planner: [renderPlanner, "planner", "newEvent", "Add event"],
   timetable: [renderTimetable, "planner", "newSlot", "Add to timetable"],
   goals: [renderGoals, "goals", "newGoal", "Add goal"],
+  goal: [renderGoal, "goals", "newGoal", "Add goal"],
   trips: [renderTrips, "trips", "newTrip", "Add trip"],
   trip: [renderTrip, "trips", "newTrip", "Add trip"],
   profile: [renderProfile, "today", "newEvent", "Add event"],
@@ -57,6 +58,7 @@ const ACTIONS = {
   newSlot: () => editSlot(), editSlot: (d) => editSlot(d.id), newSchedule: () => editSchedule(), schedules: openSchedules,
   ttDay: (d) => { setDay(d.d); draw(); },
   newGoal: () => editGoal(), editGoal: (d) => editGoal(d.id), tickGoal: (d) => tickGoal(d.id), bringGoals,
+  countGoal: (d) => countGoal(d.id, Number(d.n)), addSteps: (d) => addSteps(d.id), editStep: (d) => editStep(d.id, d.step), tickStep: (d) => tickStep(d.id, d.step),
   year: (d) => { moveYear(Number(d.n)); draw(); },
   newTrip: () => editTrip(), editTrip: (d) => editTrip(d.id), editNotes: (d) => editNotes(d.id),
   addTo: (d) => editTo(d.list, null, d.id), editTo: (d) => editTo(d.list, d.id), tickTo: (d) => tickTo(d.list, d.id),

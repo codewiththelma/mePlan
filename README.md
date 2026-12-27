@@ -12,7 +12,7 @@ Your days, timetable, goals and trips in one place. Made for phones, works offli
 - **Today:** the week ahead, what's next, countdowns, goals you're working on and what's coming up.
 - **Planner:** the month with every event on it. Events can have times, repeat, or last a few days.
 - **Timetable:** classes or shifts that happen every week, between the dates you set, with time off.
-- **Goals:** your yearly checklist in groups. Goals can count up, and pinned ones show on Today.
+- **Goals:** your yearly checklist in groups. Goals can count up, each one can have its own list, and pinned ones show on Today.
 - **Trips:** countdown, places and notes.
 
 ## The files

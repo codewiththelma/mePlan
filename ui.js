@@ -2,7 +2,7 @@
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 const PATHS = {
-  left: "M15 5l-7 7 7 7", right: "M9 5l7 7-7 7", close: "M6 6l12 12M18 6L6 18", plus: "M12 5v14M5 12h14", tick: "M5 12.5l4.5 4.5L19 7.5",
+  left: "M15 5l-7 7 7 7", right: "M9 5l7 7-7 7", close: "M6 6l12 12M18 6L6 18", plus: "M12 5v14M5 12h14", minus: "M5 12h14", tick: "M5 12.5l4.5 4.5L19 7.5",
   pencil: "M4 20l1-4.5L16.5 4 20 7.5 8.5 19z",
 };
 export const icon = (name, size = 20) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24"><path d="${PATHS[name]}"/></svg>`;

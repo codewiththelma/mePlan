@@ -6,9 +6,9 @@ let year = new Date().getFullYear();
 export const moveYear = (n) => { year += n; };
 const GROUPS = ["General", "Personal", "Health", "Fitness", "College", "Career", "Finance", "Spirituality", "Lifestyle", "Travel"];
 const group = (g) => (g.category || "General").trim() || "General";
-const of = (y) => S.goals.filter((g) => Number(g.year) === y);
+export const goalsOf = (y) => S.goals.filter((g) => Number(g.year) === y);
 
-export const pinnedGoals = () => of(new Date().getFullYear()).filter((g) => g.pinned && !g.completed);
+export const pinnedGoals = () => goalsOf(new Date().getFullYear()).filter((g) => g.pinned && !g.completed);
 
 export function goalRow(g) {
   const n = g.target > 1, count = Math.min(g.count || 0, g.target || 0), plus = n && !g.completed;
@@ -16,17 +16,18 @@ export function goalRow(g) {
     <button class="grow" data-act="editGoal" data-id="${esc(g.id)}"><span>${esc(g.title)}${n ? `<span class="count-bar"><i style="width:${(count / g.target) * 100}%"></i></span>` : ""}</span>${n ? `<small>${count} of ${g.target}</small>` : ""}</button></div>`;
 }
 
+export const goalBar = (goals, done) => (goals.length <= 12
+    ? `<div class="bar parts" aria-hidden="true">${goals.map((_, i) => `<i${i < done ? ' class="on"' : ""}></i>`).join("")}</div>`
+    : `<div class="bar" aria-hidden="true"><i class="on" style="width:${(done / goals.length) * 100}%"></i></div>`);
+
 export function renderGoals() {
-  const goals = of(year), done = goals.filter((g) => g.completed).length;
+  const goals = goalsOf(year), done = goals.filter((g) => g.completed).length;
   const names = [...new Set(goals.map(group))].sort((a, b) => a.localeCompare(b));
-  const left = of(year - 1).filter((g) => !g.completed);
+  const left = goalsOf(year - 1).filter((g) => !g.completed);
   const bring = left.length ? `<button class="plain" data-act="bringGoals">Bring over ${left.length} unfinished from ${year - 1}</button>` : "";
   const head = `<header class="head"><h1>${year} goals</h1><span class="btns"><button class="square" data-act="year" data-n="-1" aria-label="Previous year">${icon("left")}</button><button class="square" data-act="year" data-n="1" aria-label="Next year">${icon("right")}</button></span></header>`;
   if (!goals.length) return head + (loaded.has("goals") ? empty(`No goals for ${year} yet`, "Add the things you want to have done by the end of the year.", "newGoal", "Add a goal") + bring : "");
-  const bar = goals.length <= 12
-    ? `<div class="bar parts" aria-hidden="true">${goals.map((_, i) => `<i${i < done ? ' class="on"' : ""}></i>`).join("")}</div>`
-    : `<div class="bar" aria-hidden="true"><i class="on" style="width:${(done / goals.length) * 100}%"></i></div>`;
-  return `${head}<section aria-label="Progress"><p class="done"><strong>${done} of ${goals.length}</strong> done</p>${bar}</section>
+  return `${head}<section aria-label="Progress"><p class="done"><strong>${done} of ${goals.length}</strong> done</p>${goalBar(goals, done)}</section>
     ${names.map((n) => {
       const list = goals.filter((g) => group(g) === n).sort((a, b) => !!a.completed - !!b.completed);
       return `<section><div class="line"><h2>${esc(n)}</h2><span class="soft">${list.filter((g) => g.completed).length} of ${list.length}</span></div>
@@ -45,7 +46,7 @@ export function tickGoal(id) {
 }
 
 export function bringGoals() {
-  const left = of(year - 1).filter((g) => !g.completed);
+  const left = goalsOf(year - 1).filter((g) => !g.completed);
   left.forEach((g) => add("goals", { title: g.title, category: group(g), color: g.color || "", year, completed: false, target: g.target || 0, count: 0, pinned: !!g.pinned }));
   toast(`Copied ${left.length} from ${year - 1}`);
 }

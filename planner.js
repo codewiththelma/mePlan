@@ -87,6 +87,7 @@ export function editEvent(id, day) {
       ${field("Where (optional)", "location", e.location, 'maxlength="120"')}
       ${chips("Colour", "cat", [...(old ? [["", "As it is", paint(e)]] : []), ...Object.entries(CATS).map(([k, l]) => [k, l, `data-cat="${k}"`])], old ? "" : e.cat)}
       ${chips("Repeat", "repeat", [["", "Never"], ["weekly", "Weekly"], ["monthly", "Monthly"], ["yearly", "Yearly"]], e.repeat || "")}
+      <label class="switch"><input type="checkbox" name="countdown"${e.countdown ? " checked" : ""}><span>Count down to this<small>Shows the days left on Today</small></span></label>
       ${id && e.repeat ? `<p class="hint">Saving changes every one of these, not just one day.</p>` : ""}
       ${id ? deleteButton("Delete event") : ""}`,
     onSubmit: (v) => {
@@ -98,7 +99,7 @@ export function editEvent(id, day) {
       if (v.endDate && (v.start || v.end)) return "Leave the times empty if it lasts a few days.";
       if (v.end && !v.start) return "Add a start time too.";
       if (v.end && mins(v.end) <= mins(v.start)) return "The end needs to be after the start.";
-      const data = { title: v.title, date: v.date, endDate: v.endDate, start: v.start, end: v.end, location: v.location, repeat: v.repeat };
+      const data = { title: v.title, date: v.date, endDate: v.endDate, start: v.start, end: v.end, location: v.location, repeat: v.repeat, countdown: v.countdown === "on" };
       if (v.cat) Object.assign(data, { cat: v.cat, color: catColour(v.cat) });
       // A new pattern starts fresh, without the days that were skipped before
       if (id && (v.repeat !== (e.repeat || "") || v.date !== e.date)) Object.assign(data, { skip: [], until: "" });

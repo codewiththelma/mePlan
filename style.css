@@ -70,6 +70,18 @@ svg { fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round
 [data-theme="dark"] .trip-strip b, [data-theme="dark"] .trip-big b { color: var(--accent); }
 [data-theme="dark"] .trip-strip small, [data-theme="dark"] .trip-big small { color: var(--soft); }
 
+.week-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin: -4px 0; }
+.week-strip button { height: 66px; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.week-strip small { font-size: 13px; font-weight: 700; } .week-strip b { font-weight: 900; font-size: 19px; line-height: 1.1; }
+.week-strip span { display: flex; gap: 3px; height: 9px; align-items: flex-end; } .week-strip .dot { width: 7px; height: 7px; border-radius: 3px; }
+.week-strip .on { background: var(--main); color: var(--on-main); } .week-strip .on small { color: inherit; } .week-strip .on .dot { background: var(--on-main); }
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.tile { padding: 14px 16px; border-radius: 22px; background: var(--seg); } [data-theme="dark"] .tile { background: var(--card); }
+.tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tile strong { display: block; font-weight: 900; font-size: 32px; line-height: 1.05; color: var(--accent); } .tile strong span { font-size: 17px; color: var(--ink); }
+.tile small { display: block; margin-top: 2px; font-weight: 700; overflow-wrap: anywhere; }
+.next .bar { margin-top: 14px; } .next .bar:not(.parts), .next .bar.parts i, [data-theme="dark"] .next .bar.parts i:not(.on), [data-theme="dark"] .next .bar:not(.parts) { background: rgb(255 255 255 / .35); } .next .bar .on, .next .bar.parts .on { background: #fff; }
+
 /* Planner */
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 4px; border-radius: 18px; background: var(--seg); }
 .seg > * { height: 44px; border-radius: 14px; font-weight: 800; display: grid; place-items: center; color: var(--soft); }
